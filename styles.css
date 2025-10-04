@@ -1,0 +1,17 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+.badge-card {
+    transition: transform 0.2s ease;
+}
+.badge-card:hover {
+    transform: scale(1.05);
+}
+.badge-earned {
+    filter: none;
+    opacity: 1;
+}
+.badge-locked {
+    filter: grayscale(100%);
+    opacity: 0.6;
+}

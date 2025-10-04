@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Analytics - CarbonTrack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .report-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .report-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .tab-button.active {
+      border-bottom: 3px solid #10b981;
+      color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between h-16">
+        
+        <!-- Logo -->
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-green-600">🌍 CarbonTracker</h1>
+        </div>
+
+        <!-- Menu -->
+        <div class="hidden md:flex space-x-6 items-center">
+          <a href="dashboard.html" class="text-gray-700 hover:text-green-600 font-medium">Home</a>
+          <a href="calculator.html" class="text-gray-700 hover:text-green-600 font-medium">Data Input</a>
+          <a href="reports.html" class="text-gray-700 hover:text-green-600 font-medium">Report</a>
+          <a href="recommendation.html" class="text-gray-700 hover:text-green-600 font-medium">Recommendation</a>
+          <a href="badges.html" class="text-gray-700 hover:text-green-600 font-medium">Leaderboard</a>
+          <a href="about.html" class="text-gray-700 hover:text-green-600 font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-green-600 font-medium">Contact</a>
+          <a href="profile.html" class="text-gray-700 hover:text-green-600 font-medium">Profile</a>
+          <a href="index.html" class="text-red-600 hover:text-red-700 font-medium">Logout</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button id="mobileMenuBtn" class="text-gray-600 text-2xl">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+      <a href="dashboard.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+      <a href="calculator.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Data Input</a>
+      <a href="reports.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Report</a>
+      <a href="recommendation.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Recommendation</a>
+      <a href="badges.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Leaderboard</a>
+      <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">About</a>
+      <a href="contact.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contact</a>
+      <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+      <a href="index.html" class="block px-4 py-2 text-red-600 hover:bg-red-100">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="pt-24 max-w-7xl mx-auto px-6">
+
+    <!-- Header & Tabs -->
+    <div class="flex flex-col md:flex-row items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4 md:mb-0">Reports & Analytics</h2>
+      <div class="flex items-center space-x-4">
+        <div class="flex space-x-1">
+          <button class="tab-button active px-4 py-2 text-sm font-medium">Monthly</button>
+          <button class="tab-button px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900">Quarterly</button>
+          <button class="tab-button px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900">Annual</button>
+        </div>
+        <div class="flex space-x-2">
+          <button class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700">
+            📥 Export PDF
+          </button>
+          <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200">
+            📊 Export CSV
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Date Filters -->
+    <section class="bg-white p-6 border-b mb-6 rounded-xl shadow-md">
+      <div class="flex flex-wrap items-center gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Time Period</label>
+          <select class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-green-500">
+            <option>Last 6 months</option>
+            <option>Last 12 months</option>
+            <option>Year to Date</option>
+            <option>Custom Range</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">From</label>
+          <input type="date" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-green-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">To</label>
+          <input type="date" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-green-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Compare With</label>
+          <select class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-green-500">
+            <option>Previous Period</option>
+            <option>Same Period Last Year</option>
+            <option>Industry Average</option>
+            <option>Target Goals</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button class="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700">
+            Apply Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="report-card bg-white p-6 rounded-xl shadow-md">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-800">Total Emissions</h3>
+          <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+            <span class="text-xl">🌍</span>
+          </div>
+        </div>
+        <div class="text-2xl font-bold text-gray-900">245.8 t</div>
+        <p class="text-sm text-gray-600">Current Period</p>
+        <div class="mt-2 flex items-center">
+          <span class="text-green-600 text-sm font-medium">↓ 12.3%</span>
+          <span class="text-gray-500 text-sm ml-2">vs previous</span>
+        </div>
+      </div>
+
+      <div class="report-card bg-white p-6 rounded-xl shadow-md">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-800">Carbon Intensity</h3>
+          <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+            <span class="text-xl">📊</span>
+          </div>
+        </div>
+        <div class="text-2xl font-bold text-gray-900">0.45 t/employee</div>
+        <p class="text-sm text-gray-600">Per employee</p>
+        <div class="mt-2 flex items-center">
+          <span class="text-green-600 text-sm font-medium">↓ 8.2%</span>
+          <span class="text-gray-500 text-sm ml-2">improvement</span>
+        </div>
+      </div>
+
+      <div class="report-card bg-white p-6 rounded-xl shadow-md">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-800">Industry Rank</h3>
+          <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+            <span class="text-xl">🏆</span>
+          </div>
+        </div>
+        <div class="text-2xl font-bold text-gray-900">Top 15%</div>
+        <p class="text-sm text-gray-600">Among peers</p>
+        <div class="mt-2 flex items-center">
+          <span class="text-green-600 text-sm font-medium">↑ 5 spots</span>
+          <span class="text-gray-500 text-sm ml-2">this quarter</span>
+        </div>
+      </div>
+
+      <div class="report-card bg-white p-6 rounded-xl shadow-md">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-800">Target Progress</h3>
+          <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+            <span class="text-xl">🎯</span>
+          </div>
+        </div>
+        <div class="text-2xl font-bold text-gray-900">68%</div>
+        <p class="text-sm text-gray-600">2024 goal achieved</p>
+        <div class="mt-2">
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-green-600 h-2 rounded-full" style="width: 68%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-semibold text-gray-800">Monthly Emission Trends</h3>
+          <div class="flex space-x-2">
+            <button class="text-xs text-gray-600 hover:text-green-600">2024</button>
+            <button class="text-xs text-gray-600 hover:text-green-600">2023</button>
+            <button class="text-xs text-gray-600 hover:text-green-600">Compare</button>
+          </div>
+        </div>
+        <div class="h-64">
+          <canvas id="monthlyTrendsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-semibold text-gray-800">Emission Sources</h3>
+          <select class="text-sm border border-gray-300 rounded px-2 py-1">
+            <option>Current Period</option>
+            <option>Previous Period</option>
+            <option>Year to Date</option>
+          </select>
+        </div>
+        <div class="h-64">
+          <canvas id="emissionSourcesChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Benchmark Comparison</h3>
+        <div class="h-64">
+          <canvas id="benchmarkChart"></canvas>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Intensity Analysis</h3>
+        <div class="h-64">
+          <canvas id="intensityChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="bg-white p-6 rounded-xl shadow-md mb-8 overflow-x-auto">
+      <h3 class="text-lg font-semibold text-gray-800 mb-4">Detailed Emission Data</h3>
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Month</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Scope 1</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Scope 2</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Scope 3</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <tr>
+            <td class="px-6 py-4 whitespace-nowrap">Jan</td>
+            <td class="px-6 py-4 whitespace-nowrap">45.3</td>
+            <td class="px-6 py-4 whitespace-nowrap">32.1</td>
+            <td class="px-6 py-4 whitespace-nowrap">20.4</td>
+            <td class="px-6 py-4 whitespace-nowrap font-bold">97.8</td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4 whitespace-nowrap">Feb</td>
+            <td class="px-6 py-4 whitespace-nowrap">42.5</td>
+            <td class="px-6 py-4 whitespace-nowrap">30.6</td>
+            <td class="px-6 py-4 whitespace-nowrap">18.9</td>
+            <td class="px-6 py-4 whitespace-nowrap font-bold">92.0</td>
+          </tr>
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Insights Section -->
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
+      <h3 class="text-lg font-semibold text-blue-800 mb-4">Insights & Recommendations</h3>
+      <ul class="list-disc list-inside space-y-2 text-blue-700">
+        <li>Emission from Scope 1 has reduced by 12% compared to last period.</li>
+        <li>Consider increasing energy efficiency in operations to reduce Scope 2 emissions.</li>
+        <li>Scope 3 emissions still high; review supplier sustainability policies.</li>
+        <li>Current reduction measures have achieved 68% of 2024 target goal.</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Tab functionality
+    const tabButtons = document.querySelectorAll('.tab-button');
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        tabButtons.forEach(btn => btn.classList.remove('active', 'text-green-600'));
+        button.classList.add('active', 'text-green-600');
+      });
+    });
+
+    // Charts
+    const monthlyTrendsChart = new Chart(document.getElementById('monthlyTrendsChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Total Emissions (t)',
+          data: [97.8, 92.0, 88.5, 95.3, 100.2, 98.6],
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16,185,129,0.1)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    const emissionSourcesChart = new Chart(document.getElementById('emissionSourcesChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Scope 1', 'Scope 2', 'Scope 3'],
+        datasets: [{
+          data: [42, 33, 25],
+          backgroundColor: ['#10b981', '#3b82f6', '#f59e0b']
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    const benchmarkChart = new Chart(document.getElementById('benchmarkChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Company', 'Industry Avg', 'Target'],
+        datasets: [{
+          label: 'Emissions (t)',
+          data: [245.8, 260.0, 220.0],
+          backgroundColor: ['#10b981', '#3b82f6', '#f59e0b']
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    const intensityChart = new Chart(document.getElementById('intensityChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Carbon Intensity (t/employee)',
+          data: [0.45, 0.43, 0.42, 0.44, 0.46, 0.45],
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59,130,246,0.1)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: { responsive: true }
+    });
+  </script>
+
+</body>
+</html>

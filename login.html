@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CarbonTrack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .auth-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+        }
+        .form-tab.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        .form-input:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-green-600">🌍 CarbonTracker</a>
+                </div>
+                <div class="flex items-center">
+                    <a href="index.html" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">
+                        ← Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Header -->
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-900">Welcome Back</h2>
+                <p class="mt-2 text-gray-600">Sign in to your CarbonTrack account</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex bg-gray-100 rounded-lg p-1 mb-6">
+                <button id="loginTab" class="form-tab flex-1 py-2 px-4 rounded-md font-medium text-sm transition-colors duration-200 active">
+                    Login
+                </button>
+                <button id="registerTab" class="form-tab flex-1 py-2 px-4 rounded-md font-medium text-sm transition-colors duration-200 text-gray-600 hover:text-gray-900">
+                    Register
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label for="login-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="login-email" required class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500">
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="login-password" required class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500">
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="remember-me" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                    </div>
+                    <a href="#" class="text-sm text-green-600 hover:text-green-500">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-200">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Registration Form (Hidden by default) -->
+            <form id="registerForm" class="space-y-6 hidden">
+                <div>
+                    <label for="company-name" class="block text-sm font-medium text-gray-700">Company Name *</label>
+                    <input type="text" id="company-name" required class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500">
+                </div>
+
+                <div>
+                    <label for="industry" class="block text-sm font-medium text-gray-700">Industry Category *</label>
+                    <select id="industry" required class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-green-500 focus:border-green-500">
+                        <option value="">Select Industry</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="technology">Technology</option>
+                        <option value="transport">Transport & Logistics</option>
+                        <option value="retail">Retail</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="construction">Construction</option>
+                        <option value="energy">Energy</option>
+                        <option value="agriculture">Agriculture</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="company-size" class="block text-sm font-medium text-gray-700">Company Size *</label>
+                    <select id="company-size" required class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-green-500 focus:border-green-500">
+                        <option value="">Select Size</option>
+                        <option value="1-10">1-10 employees</option>
+                        <option value="11-50">11-50 employees</option>
+                        <option value="51-200">51-200 employees</option>
+                        <option value="201-500">201-500 employees</option>
+                        <option value="501-1000">501-1000 employees</option>
+                        <option value="1000+">1000+ employees</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="location" class="block text-sm font-medium text-gray-700">Location *</label>
+                    <input type="text" id="location" required class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" placeholder="City, Country">
+                </div>
+
+                <div>
+                    <label for="register-email" class="block text-sm font-medium text-gray-700">Email Address *</label>
+                    <input type="email" id="register-email" required class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500">
+                </div>
+
+                <div>
+                    <label for="register-password" class="block text-sm font-medium text-gray-700">Password *</label>
+                    <input type="password" id="register-password" required minlength="8" class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" placeholder="Minimum 8 characters">
+                </div>
+
+                <div>
+                    <label for="confirm-password" class="block text-sm font-medium text-gray-700">Confirm Password *</label>
+                    <input type="password" id="confirm-password" required class="form-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500">
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="terms" required class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                    <label for="terms" class="ml-2 block text-sm text-gray-700">
+                        I agree to the <a href="#" class="text-green-600 hover:text-green-500">Terms of Service</a> and <a href="#" class="text-green-600 hover:text-green-500">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-200">
+                    Create Account
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-gray-300"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-2 bg-gray-50 text-gray-500">Or continue with</span>
+                </div>
+            </div>
+
+            <!-- Social Login -->
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition duration-200">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5f3d0d5a-2b6f-4a2f-8b1c-1f7d2e8b3f4c.png" alt="Google logo with colorful G symbol on white background" class="w-5 h-5 mr-2">
+                    Google
+                </button>
+                <button type="button" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition duration-200">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6a3d0e5b-3c7f-4b2f-9c1d-2f8e3f9b4c5d.png" alt="Microsoft logo with colorful window panes design" class="w-5 h-5 mr-2">
+                    Microsoft
+                </button>
+            </div>
+
+            <!-- Demo Account Notice -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <span class="text-blue-400">💡</span>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-blue-800">Demo Access Available</h3>
+                        <div class="mt-2 text-sm text-blue-700">
+                            <p>Use demo@carbontrack.com / demo123 to explore the platform features</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">© 2024 CarbonTrack. Helping businesses build a sustainable future.</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                <a href="#" class="text-gray-400 hover:text-white text-sm">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        function switchToLogin() {
+            loginTab.classList.add('active');
+            loginTab.classList.remove('text-gray-600', 'hover:text-gray-900');
+            registerTab.classList.remove('active');
+            registerTab.classList.add('text-gray-600', 'hover:text-gray-900');
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+        }
+
+        function switchToRegister() {
+            registerTab.classList.add('active');
+            registerTab.classList.remove('text-gray-600', 'hover:text-gray-900');
+            loginTab.classList.remove('active');
+            loginTab.classList.add('text-gray-600', 'hover:text-gray-900');
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        }
+
+        loginTab.addEventListener('click', switchToLogin);
+        registerTab.addEventListener('click', switchToRegister);
+
+        // Form validation
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Simulate login (will be replaced with actual API call)
+            console.log('Logging in with:', { email, password });
+            // Redirect to dashboard (simulated)
+            window.location.href = 'dashboard.html';
+        });
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Password confirmation check
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            // Collect all form data
+            const formData = {
+                companyName: document.getElementById('company-name').value,
+                industry: document.getElementById('industry').value,
+                companySize: document.getElementById('company-size').value,
+                location: document.getElementById('location').value,
+                email: document.getElementById('register-email').value,
+                password: password
+            };
+
+            // Simulate registration (will be replaced with actual API call)
+            console.log('Registering company:', formData);
+            // Redirect to dashboard (simulated)
+            window.location.href = 'dashboard.html';
+        });
+
+        // Password strength indicator (optional enhancement)
+        const passwordInput = document.getElementById('register-password');
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                const strengthIndicator = document.getElementById('password-strength') || (function() {
+                    const div = document.createElement('div');
+                    div.id = 'password-strength';
+                    div.className = 'text-xs mt-1';
+                    this.parentNode.appendChild(div);
+                    return div;
+                }).call(this);
+
+                let strength = 'Weak';
+                let color = 'text-red-600';
+
+                if (password.length >= 12) {
+                    strength = 'Strong';
+                    color = 'text-green-600';
+                } else if (password.length >= 8) {
+                    strength = 'Medium';
+                    color = 'text-yellow-600';
+                }
+
+                strengthIndicator.textContent = `Password strength: ${strength}`;
+                strengthIndicator.className = `text-xs mt-1 ${color}`;
+            });
+        }
+    </script>
+</body>
+</html>
+

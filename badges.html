@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Badges & Achievements - CarbonTracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .badge-card {
+        transition: transform 0.2s ease;
+      }
+      .badge-card:hover {
+        transform: scale(1.05);
+      }
+      .badge-earned {
+        filter: none;
+        opacity: 1;
+      }
+      .badge-locked {
+        filter: grayscale(100%);
+        opacity: 0.6;
+      }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  
+   <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between h-16">
+        
+        <!-- Logo -->
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-green-600">🌍 CarbonTracker</h1>
+        </div>
+
+        <!-- Menu -->
+        <div class="hidden md:flex space-x-6 items-center">
+          <a href="dashboard.html" class="text-gray-700 hover:text-green-600 font-medium">Home</a>
+          <a href="calculator.html" class="text-gray-700 hover:text-green-600 font-medium">Data Input</a>
+          <a href="reports.html" class="text-gray-700 hover:text-green-600 font-medium">Report</a>
+          <a href="recommendation.html" class="text-gray-700 hover:text-green-600 font-medium">Recommendation</a>
+          <a href="badges.html" class="text-gray-700 hover:text-green-600 font-medium">Leaderboard</a>
+          <a href="about.html" class="text-gray-700 hover:text-green-600 font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-green-600 font-medium">Contact</a>
+          <a href="profile.html" class="text-gray-700 hover:text-green-600 font-medium">Profile</a>
+          <a href="index.html" class="text-red-600 hover:text-red-700 font-medium">Logout</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button id="mobileMenuBtn" class="text-gray-600 text-2xl">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+      <a href="dashboard.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+      <a href="calculator.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Data Input</a>
+      <a href="reports.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Report</a>
+      <a href="recommendation.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Recommendation</a>
+      <a href="badges.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Leaderboard</a>
+      <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">About</a>
+      <a href="contact.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contact</a>
+      <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+      <a href="index.html" class="block px-4 py-2 text-red-600 hover:bg-red-100">Logout</a>
+    </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="pt-28 max-w-7xl mx-auto px-6">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <h2 class="text-3xl font-bold text-gray-900">Badges & Achievements</h2>
+      <p class="text-gray-600">Earn rewards for your sustainability journey</p>
+    </div>
+
+    <!-- Progress Summary -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+        <div>
+          <div class="text-3xl font-bold text-green-600">8</div>
+          <p class="text-gray-600">Badges Earned</p>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-gray-800">12</div>
+          <p class="text-gray-600">Total Available</p>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-blue-600">#42</div>
+          <p class="text-gray-600">Global Rank</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Badges Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Earned Badges -->
+      <div class="badge-card badge-earned bg-white p-6 rounded-xl shadow-md text-center">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-3xl">🌱</span>
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Green Starter</h3>
+        <p class="text-sm text-gray-600 mb-3">Complete first emission calculation</p>
+        <span class="text-green-600 text-sm">✅ Earned: Jan 15, 2024</span>
+      </div>
+
+      <div class="badge-card badge-earned bg-white p-6 rounded-xl shadow-md text-center">
+        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-3xl">⚡</span>
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Energy Saver</h3>
+        <p class="text-sm text-gray-600 mb-3">Reduce energy emissions by 10%</p>
+        <span class="text-green-600 text-sm">✅ Earned: Mar 22, 2024</span>
+      </div>
+
+      <div class="badge-card badge-earned bg-white p-6 rounded-xl shadow-md text-center">
+        <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-3xl">🚗</span>
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Transport Champion</h3>
+        <p class="text-sm text-gray-600 mb-3">Reduce transport emissions by 15%</p>
+        <span class="text-green-600 text-sm">✅ Earned: May 10, 2024</span>
+      </div>
+
+      <!-- Locked Badges -->
+      <div class="badge-card badge-locked bg-white p-6 rounded-xl shadow-md text-center">
+        <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-3xl">🌍</span>
+        </div>
+        <h3 class="font-semibold text-gray-400 mb-2">Carbon Neutral</h3>
+        <p class="text-sm text-gray-400 mb-3">Achieve net zero emissions</p>
+        <span class="text-gray-400 text-sm">🔒 Locked</span>
+      </div>
+
+      <div class="badge-card badge-locked bg-white p-6 rounded-xl shadow-md text-center">
+        <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-3xl">🏅</span>
+        </div>
+        <h3 class="font-semibold text-gray-400 mb-2">Sustainability Leader</h3>
+        <p class="text-sm text-gray-400 mb-3">Top 10% in your industry</p>
+        <span class="text-gray-400 text-sm">🔒 Locked</span>
+      </div>
+
+      <div class="badge-card badge-locked bg-white p-6 rounded-xl shadow-md text-center">
+        <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-3xl">🌿</span>
+        </div>
+        <h3 class="font-semibold text-gray-400 mb-2">Waste Warrior</h3>
+        <p class="text-sm text-gray-400 mb-3">Reduce waste emissions by 20%</p>
+        <span class="text-gray-400 text-sm">🔒 Locked</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>

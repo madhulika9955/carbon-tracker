@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emission Calculator - CarbonTracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .progress-bar { height: 8px; transition: width 0.3s ease; }
+    .form-step { display: none; }
+    .form-step.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .input-group:focus-within {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between h-16">
+        
+        <!-- Logo -->
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-green-600">🌍 CarbonTracker</h1>
+        </div>
+
+        <!-- Menu -->
+        <div class="hidden md:flex space-x-6 items-center">
+          <a href="dashboard.html" class="text-gray-700 hover:text-green-600 font-medium">Home</a>
+          <a href="calculator.html" class="text-gray-700 hover:text-green-600 font-medium">Data Input</a>
+          <a href="reports.html" class="text-gray-700 hover:text-green-600 font-medium">Report</a>
+          <a href="recommendation.html" class="text-gray-700 hover:text-green-600 font-medium">Recommendation</a>
+          <a href="badges.html" class="text-gray-700 hover:text-green-600 font-medium">Leaderboard</a>
+          <a href="about.html" class="text-gray-700 hover:text-green-600 font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-green-600 font-medium">Contact</a>
+          <a href="profile.html" class="text-gray-700 hover:text-green-600 font-medium">Profile</a>
+          <a href="index.html" class="text-red-600 hover:text-red-700 font-medium">Logout</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button id="mobileMenuBtn" class="text-gray-600 text-2xl">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+      <a href="dashboard.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+      <a href="calculator.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Data Input</a>
+      <a href="reports.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Report</a>
+      <a href="recommendation.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Recommendation</a>
+      <a href="badges.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Leaderboard</a>
+      <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">About</a>
+      <a href="contact.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contact</a>
+      <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+      <a href="index.html" class="block px-4 py-2 text-red-600 hover:bg-red-100">Logout</a>
+    </div>
+  </nav>
+
+
+  <!-- Main Form -->
+  <main class="max-w-4xl mx-auto p-6">
+    <div class="bg-white shadow-lg rounded-xl p-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-6">Carbon Emission Calculator</h2>
+
+      <!-- Step 1 -->
+      <div id="step1" class="form-step active">
+        <h3 class="text-lg font-semibold mb-4">Step 1: Energy Usage</h3>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium">Electricity Usage (kWh)</label>
+          <input id="electricity" type="number" class="w-full p-2 border rounded-lg">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium">Energy Source</label>
+          <select id="energySource" class="w-full p-2 border rounded-lg">
+            <option value="grid">Grid Mix</option>
+            <option value="renewable">Renewable</option>
+            <option value="coal">Coal</option>
+            <option value="natural_gas">Natural Gas</option>
+          </select>
+        </div>
+        <button onclick="nextStep(2)" class="bg-green-600 text-white px-4 py-2 rounded-lg">Next</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="step2" class="form-step">
+        <h3 class="text-lg font-semibold mb-4">Step 2: Fuel Consumption</h3>
+        <label class="block">Diesel (liters)</label>
+        <input id="diesel" type="number" class="w-full p-2 border rounded-lg mb-2">
+        <label class="block">Petrol (liters)</label>
+        <input id="petrol" type="number" class="w-full p-2 border rounded-lg mb-2">
+        <label class="block">Natural Gas (m³)</label>
+        <input id="naturalGas" type="number" class="w-full p-2 border rounded-lg mb-4">
+        <button onclick="prevStep(1)" class="bg-gray-400 text-white px-4 py-2 rounded-lg mr-2">Back</button>
+        <button onclick="nextStep(3)" class="bg-green-600 text-white px-4 py-2 rounded-lg">Next</button>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="step3" class="form-step">
+        <h3 class="text-lg font-semibold mb-4">Step 3: Transport</h3>
+        <label class="block">Flight Distance (km)</label>
+        <input id="flightDistance" type="number" class="w-full p-2 border rounded-lg mb-2">
+        <label class="block">Train Distance (km)</label>
+        <input id="trainDistance" type="number" class="w-full p-2 border rounded-lg mb-2">
+        <label class="block">Car Distance (km)</label>
+        <input id="carDistance" type="number" class="w-full p-2 border rounded-lg mb-2">
+        <label class="block">Car Type</label>
+        <select id="carType" class="w-full p-2 border rounded-lg mb-4">
+          <option value="small">Small</option>
+          <option value="medium">Medium</option>
+          <option value="large">Large</option>
+          <option value="suv">SUV</option>
+        </select>
+        <button onclick="prevStep(2)" class="bg-gray-400 text-white px-4 py-2 rounded-lg mr-2">Back</button>
+        <button onclick="nextStep(4)" class="bg-green-600 text-white px-4 py-2 rounded-lg">Next</button>
+      </div>
+
+      <!-- Step 4 -->
+      <div id="step4" class="form-step">
+        <h3 class="text-lg font-semibold mb-4">Step 4: Waste Management</h3>
+        <label class="block">Waste Generated (kg)</label>
+        <input id="wasteGenerated" type="number" class="w-full p-2 border rounded-lg mb-2">
+        <label class="block">Recycling Rate (%)</label>
+        <input id="recyclingRate" type="number" value="30" class="w-full p-2 border rounded-lg mb-2">
+        <label class="block">Composting Rate (%)</label>
+        <input id="compostingRate" type="number" value="20" class="w-full p-2 border rounded-lg mb-4">
+        <button onclick="prevStep(3)" class="bg-gray-400 text-white px-4 py-2 rounded-lg mr-2">Back</button>
+        <button onclick="nextStep(5)" class="bg-green-600 text-white px-4 py-2 rounded-lg">Next</button>
+      </div>
+
+      <!-- Step 5 -->
+      <div id="step5" class="form-step">
+        <h3 class="text-lg font-semibold mb-4">Step 5: Supply Chain</h3>
+        <label class="block">Purchased Goods (tCO₂e)</label>
+        <input id="purchasedGoods" type="number" class="w-full p-2 border rounded-lg mb-2">
+        <label class="block">Capital Goods (tCO₂e)</label>
+        <input id="capitalGoods" type="number" class="w-full p-2 border rounded-lg mb-4">
+        <button onclick="prevStep(4)" class="bg-gray-400 text-white px-4 py-2 rounded-lg mr-2">Back</button>
+        <button onclick="calculateResults()" class="bg-green-600 text-white px-4 py-2 rounded-lg">Calculate</button>
+      </div>
+
+      <!-- Step 6 -->
+      <div id="step6" class="form-step">
+        <h3 class="text-lg font-semibold mb-4">Results</h3>
+        <div class="bg-gray-100 p-4 rounded-lg mb-4">
+          <p>Energy: <span id="energyEmissions">0</span></p>
+          <p>Fuel: <span id="fuelEmissions">0</span></p>
+          <p>Transport: <span id="transportEmissions">0</span></p>
+          <p>Waste: <span id="wasteEmissions">0</span></p>
+          <p>Supply Chain: <span id="supplyChainEmissions">0</span></p>
+          <p class="font-bold">Total: <span id="totalEmissions">0</span></p>
+          <p class="text-sm">Monthly Avg: <span id="monthlyAverage">0</span></p>
+          <p id="performance" class="font-medium mt-2"></p>
+        </div>
+
+        <!-- Chart -->
+        <canvas id="emissionChart" class="mb-4"></canvas>
+
+        <h4 class="font-semibold">Suggestions:</h4>
+        <p id="suggestions" class="text-gray-700"></p>
+
+        <div class="mt-4">
+          <button onclick="prevStep(5)" class="bg-gray-400 text-white px-4 py-2 rounded-lg mr-2">Back</button>
+          <button onclick="saveResults()" class="bg-green-600 text-white px-4 py-2 rounded-lg">Save Results</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Emission factors
+    const emissionFactors = {
+      electricity: { grid: 0.5, renewable: 0.05, coal: 1.0, natural_gas: 0.4 },
+      fuel: { diesel: 2.68, petrol: 2.31, natural_gas: 2.0 },
+      transport: { flight: 0.15, train: 0.035, car: { small: 0.12, medium: 0.16, large: 0.2, suv: 0.25 }},
+      waste: { landfill: 800, recycling: -500, composting: -300 }
+    };
+
+    let currentStep = 1;
+    let chart;
+
+    function showStep(step) {
+      document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+      document.getElementById(`step${step}`).classList.add('active');
+      document.getElementById('progressBar').style.width = `${(step / 6) * 100}%`;
+      currentStep = step;
+    }
+    function nextStep(step) { showStep(step); }
+    function prevStep(step) { showStep(step); }
+
+    function calculateResults() {
+      const electricity = parseFloat(document.getElementById('electricity').value) || 0;
+      const energySource = document.getElementById('energySource').value;
+      const diesel = parseFloat(document.getElementById('diesel').value) || 0;
+      const petrol = parseFloat(document.getElementById('petrol').value) || 0;
+      const naturalGas = parseFloat(document.getElementById('naturalGas').value) || 0;
+      const flightDistance = parseFloat(document.getElementById('flightDistance').value) || 0;
+      const trainDistance = parseFloat(document.getElementById('trainDistance').value) || 0;
+      const carDistance = parseFloat(document.getElementById('carDistance').value) || 0;
+      const carType = document.getElementById('carType').value;
+      const wasteGenerated = parseFloat(document.getElementById('wasteGenerated').value) || 0;
+      const recyclingRate = parseFloat(document.getElementById('recyclingRate').value) || 0;
+      const compostingRate = parseFloat(document.getElementById('compostingRate').value) || 0;
+      const purchasedGoods = parseFloat(document.getElementById('purchasedGoods').value) || 0;
+      const capitalGoods = parseFloat(document.getElementById('capitalGoods').value) || 0;
+
+      const energyEmissions = (electricity * emissionFactors.electricity[energySource]) / 1000;
+      const fuelEmissions = ((diesel * emissionFactors.fuel.diesel) + (petrol * emissionFactors.fuel.petrol) + (naturalGas * emissionFactors.fuel.natural_gas)) / 1000;
+      const transportEmissions = ((flightDistance * emissionFactors.transport.flight) + (trainDistance * emissionFactors.transport.train) + (carDistance * emissionFactors.transport.car[carType])) / 1000;
+      const landfillEmissions = wasteGenerated * emissionFactors.waste.landfill;
+      const recyclingSavings = wasteGenerated * (recyclingRate / 100) * emissionFactors.waste.recycling;
+      const compostingSavings = wasteGenerated * (compostingRate / 100) * emissionFactors.waste.composting;
+      const wasteEmissions = (landfillEmissions + recyclingSavings + compostingSavings) / 1000;
+      const supplyChainEmissions = purchasedGoods + capitalGoods;
+      const totalEmissions = energyEmissions + fuelEmissions + transportEmissions + wasteEmissions + supplyChainEmissions;
+
+      document.getElementById('energyEmissions').innerText = `${energyEmissions.toFixed(2)} t`;
+      document.getElementById('fuelEmissions').innerText = `${fuelEmissions.toFixed(2)} t`;
+      document.getElementById('transportEmissions').innerText = `${transportEmissions.toFixed(2)} t`;
+      document.getElementById('wasteEmissions').innerText = `${wasteEmissions.toFixed(2)} t`;
+      document.getElementById('supplyChainEmissions').innerText = `${supplyChainEmissions.toFixed(2)} t`;
+      document.getElementById('totalEmissions').innerText = `${totalEmissions.toFixed(2)} tCO₂e`;
+      document.getElementById('monthlyAverage').innerText = `${totalEmissions.toFixed(2)} t`;
+
+      const perfEl = document.getElementById('performance');
+      if (totalEmissions < 15.2) {
+        perfEl.innerText = "Better than average ✅";
+        perfEl.className = "text-green-600 font-medium";
+      } else {
+        perfEl.innerText = "Above average ❌";
+        perfEl.className = "text-red-600 font-medium";
+      }
+
+      let suggestions = [];
+      if (energySource === "coal") suggestions.push("Switch from coal to renewable or natural gas.");
+      if (diesel > 100 || petrol > 100) suggestions.push("Adopt EVs or hybrid vehicles.");
+      if (flightDistance > 500) suggestions.push("Encourage virtual meetings to reduce flights.");
+      if (recyclingRate < 50) suggestions.push("Increase recycling beyond 50%.");
+      if (compostingRate < 30) suggestions.push("Improve composting efforts.");
+      if (supplyChainEmissions > 5) suggestions.push("Work with suppliers to reduce supply chain emissions.");
+      document.getElementById('suggestions').innerText = suggestions.length ? suggestions.join(" ") : "Great work! Your emissions are already efficient.";
+
+      if (chart) chart.destroy();
+      const ctx = document.getElementById('emissionChart').getContext('2d');
+      chart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: ["Energy", "Fuel", "Transport", "Waste", "Supply Chain"],
+          datasets: [{
+            data: [energyEmissions, fuelEmissions, transportEmissions, wasteEmissions, supplyChainEmissions],
+            backgroundColor: ["#34d399","#f87171","#60a5fa","#fbbf24","#a78bfa"]
+          }]
+        }
+      });
+
+      showStep(6);
+    }
+
+    function saveResults() {
+      alert("✅ Results saved! (Connect this to backend or DB)");
+    }
+  </script>
+</body>
+</html>

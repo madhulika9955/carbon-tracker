@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendations - CarbonTrack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .recommendation-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .recommendation-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .tab-button.active {
+      border-bottom: 3px solid #10b981;
+      color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between h-16">
+        
+        <!-- Logo -->
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-green-600">🌍 CarbonTracker</h1>
+        </div>
+
+        <!-- Menu -->
+        <div class="hidden md:flex space-x-6 items-center">
+          <a href="dashboard.html" class="text-gray-700 hover:text-green-600 font-medium">Home</a>
+          <a href="calculator.html" class="text-gray-700 hover:text-green-600 font-medium">Data Input</a>
+          <a href="reports.html" class="text-gray-700 hover:text-green-600 font-medium">Report</a>
+          <a href="recommendation.html" class="text-gray-700 hover:text-green-600 font-medium">Recommendation</a>
+          <a href="badges.html" class="text-gray-700 hover:text-green-600 font-medium">Leaderboard</a>
+          <a href="about.html" class="text-gray-700 hover:text-green-600 font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-green-600 font-medium">Contact</a>
+          <a href="profile.html" class="text-gray-700 hover:text-green-600 font-medium">Profile</a>
+          <a href="index.html" class="text-red-600 hover:text-red-700 font-medium">Logout</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button id="mobileMenuBtn" class="text-gray-600 text-2xl">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+      <a href="dashboard.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+      <a href="calculator.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Data Input</a>
+      <a href="reports.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Report</a>
+      <a href="recommendation.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Recommendation</a>
+      <a href="badges.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Leaderboard</a>
+      <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">About</a>
+      <a href="contact.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contact</a>
+      <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+      <a href="index.html" class="block px-4 py-2 text-red-600 hover:bg-red-100">Logout</a>
+    </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="pt-24 max-w-7xl mx-auto px-6">
+
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4 md:mb-0">Recommendations</h2>
+      <div class="flex items-center space-x-2">
+        <select class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-green-500">
+          <option>All Categories</option>
+          <option>Energy</option>
+          <option>Transportation</option>
+          <option>Waste</option>
+          <option>Procurement</option>
+        </select>
+        <button class="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700">Apply</button>
+      </div>
+    </div>
+
+    <!-- Recommendations List -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card Example -->
+      <div class="recommendation-card bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Reduce Energy Consumption</h3>
+        <p class="text-gray-600 mb-2">Implement LED lighting and smart sensors to reduce electricity usage in office spaces.</p>
+        <div class="text-sm text-green-600 font-medium">Category: Energy</div>
+      </div>
+
+      <div class="recommendation-card bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Promote Remote Work</h3>
+        <p class="text-gray-600 mb-2">Encourage employees to work remotely 2-3 days per week to reduce transportation emissions.</p>
+        <div class="text-sm text-green-600 font-medium">Category: Transportation</div>
+      </div>
+
+      <div class="recommendation-card bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Waste Recycling Program</h3>
+        <p class="text-gray-600 mb-2">Introduce comprehensive recycling bins and educate staff on waste segregation to reduce landfill contributions.</p>
+        <div class="text-sm text-green-600 font-medium">Category: Waste</div>
+      </div>
+
+      <div class="recommendation-card bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Sustainable Procurement</h3>
+        <p class="text-gray-600 mb-2">Prioritize suppliers with low carbon footprint and eco-friendly materials.</p>
+        <div class="text-sm text-green-600 font-medium">Category: Procurement</div>
+      </div>
+
+      <div class="recommendation-card bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Water Conservation</h3>
+        <p class="text-gray-600 mb-2">Install low-flow taps and encourage water-saving practices in facilities.</p>
+        <div class="text-sm text-green-600 font-medium">Category: Energy</div>
+      </div>
+
+      <div class="recommendation-card bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Green Commuting</h3>
+        <p class="text-gray-600 mb-2">Provide incentives for employees to cycle, carpool, or use public transportation.</p>
+        <div class="text-sm text-green-600 font-medium">Category: Transportation</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
